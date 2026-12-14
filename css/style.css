@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Theme tokens. Only define colors here; components below use the variables.
+   Switch themes with <html data-theme="amber|orange"> (default: green).
+   ========================================================================== */
+:root {
+  --bg: #0d1117;
+  --bg-alt: #161b22;
+  --bg-raised: #1c2230;
+  --fg: #c9d1d9;
+  --dim: #7d8590;
+  --border: #30363d;
+
+  --accent: #3fb950;
+  --accent-bg: rgba(63, 185, 80, 0.12);
+
+  /* semantic colors */
+  --ok: #3fb950;
+  --warn: #d29922;
+  --info: #58a6ff;
+  --err: #f85149;
+
+  --font: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* spacing scale */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2.5rem;
+
+  --radius: 6px;
+}
+
+[data-theme="amber"] {
+  --accent: #e3b341;
+  --accent-bg: rgba(227, 179, 65, 0.12);
+}
+
+[data-theme="orange"] {
+  --accent: #d97757;
+  --accent-bg: rgba(217, 119, 87, 0.14);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+
+h2 { margin: var(--s4) 0 var(--s2); font-size: 1rem; color: var(--accent); }
+h2::before { content: "# "; color: var(--dim); }
+
+h3 { margin: 0 0 var(--s1); font-size: 1rem; color: var(--fg); }
+
+p { margin: 0 0 var(--s3); }
+
+ul { margin: 0 0 var(--s3); padding: 0; list-style: none; }
+li::before { content: "- "; color: var(--dim); }
+
+.dim { color: var(--dim); }
+
+/* ==========================================================================
+   Menu bar
+   ========================================================================== */
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  padding: 0.75rem var(--s3) 0;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.menu a {
+  padding: 0.4rem var(--s3);
+  color: var(--dim);
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: color 0.15s, background 0.15s;
+}
+
+.menu a:hover,
+.menu a:focus-visible { color: var(--fg); text-decoration: none; }
+
+.menu a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--bg);
+  border-color: var(--border);
+  margin-bottom: -1px;
+  padding-bottom: calc(0.4rem + 1px);
+}
+
+.menu a[aria-current="page"]::before { content: "> "; }
+
+/* ==========================================================================
+   Layout + window frame
+   ========================================================================== */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--s4) 1.25rem;
+}
+
+.window {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0.55rem var(--s3);
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--dim);
+}
+
+.dots { display: flex; gap: 6px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--border); }
+.dots i:nth-child(1) { background: var(--err); }
+.dots i:nth-child(2) { background: var(--warn); }
+.dots i:nth-child(3) { background: var(--ok); }
+
+.window-body { padding: var(--s4) var(--s4) var(--s5); background: var(--bg); }
+
+/* ==========================================================================
+   Prompt, cursor, and AI-session lines
+   ========================================================================== */
+.prompt {
+  margin: 0 0 var(--s3);
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+.prompt .ps1 { color: var(--accent); }
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  margin-left: 2px;
+  animation: blink 1.06s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* "thinking..." spinner, shown by JS between the prompt and the output */
+.thinking { color: var(--dim); margin-bottom: var(--s3); }
+.thinking[hidden] { display: none; }
+.thinking .spin { color: var(--accent); display: inline-block; width: 1.5ch; }
+
+/* Tool-call lines: ● Read(file) / ⎿ result */
+.tool { margin: 0; }
+.tool .dot { color: var(--ok); }
+.tool .fn { color: var(--info); }
+.tool-out { margin: 0 0 var(--s3); padding-left: 1.2em; color: var(--dim); }
+.tool-out::before { content: "\23BF  "; }
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+/* Tag: small pill, e.g. tech stack */
+.tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  margin: 0 var(--s1) var(--s1) 0;
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+/* Badge: status label. Variants: .ok .warn .info .err */
+.badge {
+  display: inline-block;
+  padding: 0 0.45rem;
+  font-size: 0.75rem;
+  color: var(--dim);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.badge.ok   { color: var(--ok); }
+.badge.warn { color: var(--warn); }
+.badge.info { color: var(--info); }
+.badge.err  { color: var(--err); }
+
+/* Card + grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card:hover,
+.card:focus-within { border-color: var(--accent); transform: translateY(-2px); }
+
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+.card p { margin: 0; color: var(--dim); font-size: 0.92rem; }
+.card .tags { margin-top: auto; }
+
+/* Callout */
+.callout {
+  margin: 0 0 var(--s3);
+  padding: var(--s2) var(--s3);
+  background: var(--bg-alt);
+  border-left: 3px solid var(--info);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.callout.ok   { border-color: var(--ok); }
+.callout.warn { border-color: var(--warn); }
+.callout.err  { border-color: var(--err); }
+
+/* Table */
+.table { width: 100%; border-collapse: collapse; margin-bottom: var(--s3); font-size: 0.92rem; }
+.table th, .table td { padding: var(--s1) var(--s3) var(--s1) 0; text-align: left; border-bottom: 1px solid var(--border); }
+.table th { color: var(--dim); font-weight: normal; }
+
+/* Code block */
+.code-block {
+  margin: 0 0 var(--s3);
+  padding: var(--s3);
+  overflow-x: auto;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+/* Timeline entry (experience, education) */
+.entry { margin-bottom: var(--s4); padding-left: var(--s3); border-left: 2px solid var(--border); }
+.entry:hover { border-left-color: var(--accent); }
+.entry .title { font-weight: bold; }
+
+/* ==========================================================================
+   Status bar (decorative, like an AI CLI footer)
+   ========================================================================== */
+.statusbar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0.35rem var(--s3);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--dim);
+}
+
+.statusbar .left, .statusbar .right { display: flex; align-items: center; gap: var(--s3); }
+.statusbar .live { color: var(--ok); }
+
+.theme-btn {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 0.5rem;
+  cursor: pointer;
+}
+.theme-btn:hover, .theme-btn:focus-visible { border-color: var(--accent); }
+
+/* ==========================================================================
+   Reveal after typing (only when JS is active; auto-shows after 5s as a failsafe)
+   ========================================================================== */
+.js .reveal { opacity: 0; transform: translateY(4px); animation: force-show 0.3s 5s forwards; }
+.js .reveal.show { opacity: 1; transform: none; animation: none; transition: opacity 0.4s ease, transform 0.4s ease; }
+@keyframes force-show { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  .card { transition: none; }
+  .card:hover, .card:focus-within { transform: none; }
+  .js .reveal, .js .reveal.show { opacity: 1; transform: none; transition: none; animation: none; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 15px; }
+  .menu a { padding: 0.4rem 0.6rem; }
+  .window-body { padding: var(--s3) var(--s3) var(--s4); }
+  .hide-sm { display: none; }
+}
