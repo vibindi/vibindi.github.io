@@ -17,7 +17,7 @@ This file is a living document. Add to it as the site grows: new pages, conventi
 The site looks like a session in an AI coding CLI (think Claude Code), to signal AI experience.
 
 - Monospace font throughout, dark background, one accent color.
-- **All colors live in `:root` / `[data-theme]` in `css/style.css`.** Never hard-code colors elsewhere. Themes: green (default), amber, orange; switched from the status bar and remembered in `localStorage`. Semantic colors: `--ok --warn --info --err`. Spacing scale: `--s1`..`--s5`.
+- **All colors live in `:root` / `[data-theme]` in `css/style.css`.** Never hard-code colors elsewhere. Themes: green (default), amber, orange, purple, blue, red (add a theme in both the CSS and the `themes` array in `js/main.js`); switched from the status bar and remembered in `localStorage`. Semantic colors: `--ok --warn --info --err`. Spacing scale: `--s1`..`--s5`.
 - Every page is a `.window` (title bar with dots + `user@portfolio: ~/route`) containing:
   1. a typed prompt line (`> show education`) with a blinking cursor (`h1.prompt`, text in `data-typed`),
   2. a `.thinking` spinner (shown by JS briefly),

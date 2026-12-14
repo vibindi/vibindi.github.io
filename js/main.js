@@ -43,8 +43,8 @@
     showContent();
   }
 
-  // ---- Theme toggle (green -> amber -> orange), remembered across pages ----
-  var themes = ["green", "amber", "orange"];
+  // ---- Theme toggle (green -> amber -> orange -> purple -> blue -> red), remembered across pages ----
+  var themes = ["green", "amber", "orange", "purple", "blue", "red"];
   var btn = document.querySelector(".theme-btn");
 
   function currentTheme() {
