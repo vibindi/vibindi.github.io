@@ -24,6 +24,7 @@ The site looks like a session in an AI coding CLI (think Claude Code), to signal
   3. a `.reveal` block with tool-call lines (`● Read(file)` / `⎿ result`, classes `.tool` / `.tool-out`) followed by the content.
 - Bottom `.statusbar` shows decorative metrics (model name, ctx, latency; these are fake and playful) and the theme button.
 - **Top menu bar:** centered, on every page, one entry per route, current page marked with `aria-current="page"` (no JS needed). Press 1-N to jump to a route.
+- **GitHub icon** (`.gh-link`, inline SVG) centered in the bottom `.statusbar` on every page (the status bar is a 3-column grid: left | icon | right), outside the `<nav>` so it isn't counted by the 1-N shortcuts. Links to https://github.com/vibindi in a new tab. Duplicated per page like the menu.
 - Respect `prefers-reduced-motion` (no typing, no blinking, no transitions). Keep responsive, keyboard accessible, good contrast.
 
 ## Component classes (in `css/style.css`)
