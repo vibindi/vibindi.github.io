@@ -39,7 +39,7 @@ If a new element is needed, add a component class here and list it above.
 | --------------- | ----------------- |
 | About Me        | `index.html`      |
 | Work Experience | `experience.html` |
-| Projects        | `projects.html`   |
+| Dev Tools       | `dev-tools.html`  |
 | Education       | `education.html`  |
 
 Content is placeholder for now. Each new route needs a new HTML file **and** a menu entry on every page.
@@ -47,7 +47,7 @@ Content is placeholder for now. Each new route needs a new HTML file **and** a m
 ## Structure
 
 ```
-index.html  experience.html  projects.html  education.html
+index.html  experience.html  dev-tools.html  education.html
 css/style.css      # tokens, themes, base, components
 js/main.js         # typing + spinner + reveal, theme toggle, 1-N shortcuts
 assets/            # images, favicon, resume PDF (not created yet)
