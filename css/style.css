@@ -83,6 +83,10 @@ h2::before { content: "# "; color: var(--dim); }
 
 h3 { margin: 0 0 var(--s1); font-size: 1rem; color: var(--fg); }
 
+/* Sub-heading inside an h2 section (e.g. Skills > Backend) */
+h3.sub { margin: var(--s3) 0 var(--s1); font-size: 0.9rem; font-weight: normal; color: var(--dim); }
+h3.sub::before { content: "## "; opacity: 0.6; }
+
 p { margin: 0 0 var(--s3); }
 
 ul { margin: 0 0 var(--s3); padding: 0; list-style: none; }

@@ -30,7 +30,7 @@ The site looks like a session in an AI coding CLI (think Claude Code), to signal
 ## Component classes (in `css/style.css`)
 
 Use these instead of writing new one-off styles:
-`.window` `.card` `.grid` `.tag` `.badge` (`.ok .warn .info .err`) `.callout` (`.ok .warn .err`) `.table` `.code-block` `.entry` (timeline item) `.tool` / `.tool-out` `.dim`.
+`.window` `.card` `.grid` `.tag` `.badge` (`.ok .warn .info .err`) `.callout` (`.ok .warn .err`) `.table` `.code-block` `.entry` (timeline item) `.tool` / `.tool-out` `.dim` `h3.sub` (sub-heading inside an `h2` section; used on the Skills page, where each `h2` category is split into `h3.sub` groups of `.tag`s; an item may appear in more than one group).
 
 If a new element is needed, add a component class here and list it above.
 
@@ -40,15 +40,37 @@ If a new element is needed, add a component class here and list it above.
 | --------------- | ----------------- |
 | About Me        | `index.html`      |
 | Work Experience | `experience.html` |
+| Skills          | `skills.html`     |
 | Dev Tools       | `dev-tools.html`  |
 | Education       | `education.html`  |
 
 Content is placeholder for now. Each new route needs a new HTML file **and** a menu entry on every page.
 
+## Adding skills (`skills.html`)
+
+When the user says "add X, Y, Z" without saying where, categorize each item yourself and tell them where each went (and flag judgment calls). Don't ask first unless an item is truly ambiguous.
+
+Structure: four `h2` categories, each split into `h3.sub` groups, each group a `<div>` of `<span class="tag">` items.
+
+| Category (`h2`)       | What belongs                                                        | Current sub-groups (`h3.sub`)                                              |
+| --------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Programming Languages | Languages, including query languages like SQL                       | Backend, Data Science, Frontend                                            |
+| Tools                 | Software, platforms, runtimes, databases, infra you use             | AI & LLM, MLOps & DevOps, Big Data, Databases, Development, Analytics & Simulation |
+| Libraries             | Code libraries and frameworks you import or build on                | Data Science, Deep Learning, AI & LLM, Visualization, Backend, Frontend    |
+| Concepts              | Techniques and ideas, not products (RAG, fine-tuning, simulation)   | Generative AI, Statistics & Modeling, Data & Engineering                   |
+
+Rules:
+- Put each item in the best-fitting `h2` category and sub-group. An item may appear in more than one group when it genuinely fits (Python is under Backend and Data Science).
+- Don't duplicate an item inside the same group; check whether it already exists before adding.
+- Reuse an existing sub-group where it fits. Add a new `h3.sub` group only when nothing fits, and then add it to the table above.
+- Keep the order in a group sensible (related items together). Microsoft Excel stays last in Tools.
+- Use official spellings and capitalization (scikit-learn, NumPy, Node.js, PostgreSQL, matplotlib).
+- If the category count on the page changes, update the `loaded N categories` tool-call line.
+
 ## Structure
 
 ```
-index.html  experience.html  dev-tools.html  education.html
+index.html  experience.html  skills.html  dev-tools.html  education.html
 css/style.css      # tokens, themes, base, components
 js/main.js         # typing + spinner + reveal, theme toggle, 1-N shortcuts
 assets/            # images, favicon, resume PDF (not created yet)
