@@ -73,7 +73,7 @@ Rules:
 index.html  experience.html  education.html  skills.html  dev-tools.html
 css/style.css      # tokens, themes, base, components
 js/main.js         # typing + spinner + reveal, theme toggle, 1-N shortcuts
-assets/            # images, favicon, resume PDF (not created yet)
+assets/            # favicon.svg (Luffy straw hat; linked in every page head), images, resume PDF (not created yet)
 CLAUDE.md
 ```
 

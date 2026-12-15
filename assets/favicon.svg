@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Straw hat (Luffy): wide brim, round crown, red band -->
+  <ellipse cx="32" cy="42" rx="30" ry="11" fill="#e9c46a" stroke="#8a5a1c" stroke-width="2.5"/>
+  <path d="M13 40 C12 14 52 14 51 40 C44 47 20 47 13 40 Z" fill="#f4d77f" stroke="#8a5a1c" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M13.3 33 C24 38 40 38 50.7 33 L51 40 C44 47 20 47 13 40 Z" fill="#d62828" stroke="#8a5a1c" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
