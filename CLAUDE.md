@@ -40,9 +40,9 @@ If a new element is needed, add a component class here and list it above.
 | --------------- | ----------------- |
 | About Me        | `index.html`      |
 | Work Experience | `experience.html` |
+| Education       | `education.html`  |
 | Skills          | `skills.html`     |
 | Dev Tools       | `dev-tools.html`  |
-| Education       | `education.html`  |
 
 Content is placeholder for now. Each new route needs a new HTML file **and** a menu entry on every page.
 
@@ -70,7 +70,7 @@ Rules:
 ## Structure
 
 ```
-index.html  experience.html  skills.html  dev-tools.html  education.html
+index.html  experience.html  education.html  skills.html  dev-tools.html
 css/style.css      # tokens, themes, base, components
 js/main.js         # typing + spinner + reveal, theme toggle, 1-N shortcuts
 assets/            # images, favicon, resume PDF (not created yet)
